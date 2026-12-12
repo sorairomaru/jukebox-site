@@ -563,8 +563,7 @@ function inputPlaylist(){
   alert("URLを入力してください");
   return;
  }
-  
- alert("1");
+
  fetchPlaylist(input);
   
 }
@@ -583,9 +582,7 @@ function extractPlaylistID(url) {
 
 // YouTube再生リストを取得
 async function fetchPlaylist(playlistURL) {
-    alert("2");
     const playlistID = extractPlaylistID(playlistURL);
-
     if (!playlistID) {
         alert("再生リストURLが正しくありません");
     }
@@ -595,7 +592,6 @@ async function fetchPlaylist(playlistURL) {
         `https://www.googleapis.com/youtube/v3/playlists` +
         `?part=snippet&id=${playlistID}` +
         `&key=${YOUTUBE_API_KEY}`;
-
     const infoResponse = await fetch(playlistInfoURL);
     const infoData = await infoResponse.json();
 
