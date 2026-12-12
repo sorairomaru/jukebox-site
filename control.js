@@ -483,6 +483,10 @@ function updateHistoryUI(){
 
  history.forEach((url,i)=>{
 
+  if(!titleCache[url]){
+   fetchTitle(url);
+  }
+   
   const id=getID(url);
   const thumb=`https://img.youtube.com/vi/${id}/mqdefault.jpg`;
 
@@ -516,9 +520,6 @@ function updateHistoryUI(){
 
   list.appendChild(li);
 
-  if(!titleCache[url]){
-   fetchTitle(url);
-  }
 
  });
 
