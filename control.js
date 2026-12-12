@@ -563,6 +563,8 @@ function inputPlaylist(){
   alert("URLを入力してください");
   return;
  }
+  
+ alert("1");
  fetchPlaylist(input);
   
 }
@@ -581,13 +583,13 @@ function extractPlaylistID(url) {
 
 // YouTube再生リストを取得
 async function fetchPlaylist(playlistURL) {
-
+    alert("2");
     const playlistID = extractPlaylistID(playlistURL);
 
     if (!playlistID) {
-        throw new Error("再生リストURLが正しくありません");
+        alert("再生リストURLが正しくありません");
     }
-
+    
     // ① 再生リスト名を取得
     const playlistInfoURL =
         `https://www.googleapis.com/youtube/v3/playlists` +
@@ -598,7 +600,7 @@ async function fetchPlaylist(playlistURL) {
     const infoData = await infoResponse.json();
 
     if (!infoResponse.ok || !infoData.items?.length) {
-        throw new Error("再生リスト情報を取得できませんでした");
+        alert("再生リスト情報を取得できませんでした");
     }
 
     const playlistName = infoData.items[0].snippet.title;
@@ -619,9 +621,7 @@ async function fetchPlaylist(playlistURL) {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(
-                data.error?.message || "動画一覧の取得に失敗しました"
-            );
+            alert("動画一覧の取得に失敗しました");
         }
 
         data.items.forEach(item => {
