@@ -8,6 +8,7 @@ const firebaseConfig = {
   appId: "1:547215751927:web:2e15e53ef4ee7ef11531f2",
   measurementId: "G-K79JSXENG3"
 };
+const YOUTUBE_API_KEY = "AIzaSyAiAORpatR5ZE9Xgd-CciKcZmRnbDtxAHI";
 
 
 firebase.initializeApp(firebaseConfig);
@@ -552,6 +553,108 @@ function closePlaylistManager(){
 
 }
 
+//プレイリスト読み込み
+
+function inputPlaylist(){
+
+ const input = document.getElementById("playlistName").value.trim();
+
+ if(!input){
+  alert("URLを入力してください");
+  return;
+ }
+ fetchPlaylist(input);
+  
+}
+
+
+
+// 再生リストURLからIDを抽出
+function extractPlaylistID(url) {
+    try {
+        const parsed = new URL(url);
+        return parsed.searchParams.get("list");
+    } catch {
+        return null;
+    }
+}
+
+// YouTube再生リストを取得
+async function fetchPlaylist(playlistURL) {
+
+    const playlistID = extractPlaylistID(playlistURL);
+
+    if (!playlistID) {
+        throw new Error("再生リストURLが正しくありません");
+    }
+
+    // ① 再生リスト名を取得
+    const playlistInfoURL =
+        `https://www.googleapis.com/youtube/v3/playlists` +
+        `?part=snippet&id=${playlistID}` +
+        `&key=${YOUTUBE_API_KEY}`;
+
+    const infoResponse = await fetch(playlistInfoURL);
+    const infoData = await infoResponse.json();
+
+    if (!infoResponse.ok || !infoData.items?.length) {
+        throw new Error("再生リスト情報を取得できませんでした");
+    }
+
+    const playlistName = infoData.items[0].snippet.title;
+
+    // ② 再生リスト内の動画を取得
+    let videos = [];
+    let nextPageToken = "";
+
+    do {
+        const itemsURL =
+            `https://www.googleapis.com/youtube/v3/playlistItems` +
+            `?part=snippet&playlistId=${playlistID}` +
+            `&maxResults=50` +
+            `&key=${YOUTUBE_API_KEY}` +
+            (nextPageToken ? `&pageToken=${nextPageToken}` : "");
+
+        const response = await fetch(itemsURL);
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error?.message || "動画一覧の取得に失敗しました"
+            );
+        }
+
+        data.items.forEach(item => {
+            const videoID = item.snippet.resourceId.videoId;
+
+            if (videoID) {
+                videos.push(
+                    `https://www.youtube.com/watch?v=${videoID}`
+                );
+            }
+        });
+
+        nextPageToken = data.nextPageToken || "";
+
+    } while (nextPageToken);
+
+    // ③ 指定された構造体に格納
+    const playlist = {
+        name: playlistName,
+        items: {}
+    };
+
+    videos.forEach((url, index) => {
+        playlist.items[index] = url;
+    });
+
+  db.ref("playlists").push(playlist);
+
+  document.getElementById("playlistName").value="";
+}
+
+
+
 //プレイリスト保存
 
 function savePlaylist(){
@@ -578,6 +681,7 @@ function savePlaylist(){
  document.getElementById("playlistName").value="";
 
 }
+
 
 //プレイリスト監視
 
