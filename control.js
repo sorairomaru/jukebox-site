@@ -556,16 +556,12 @@ function closePlaylistManager(){
 //プレイリスト読み込み
 
 function inputPlaylist(){
-
  const input = document.getElementById("playlistName").value.trim();
-
  if(!input){
   alert("URLを入力してください");
   return;
  }
-
- fetchPlaylist(input);
-  
+ fetchPlaylist(input);  
 }
 
 
@@ -594,17 +590,14 @@ async function fetchPlaylist(playlistURL) {
         `&key=${YOUTUBE_API_KEY}`;
     const infoResponse = await fetch(playlistInfoURL);
     const infoData = await infoResponse.json();
-
     if (!infoResponse.ok || !infoData.items?.length) {
         alert("再生リスト情報を取得できませんでした");
     }
-
     const playlistName = infoData.items[0].snippet.title;
 
     // ② 再生リスト内の動画を取得
     let videos = [];
     let nextPageToken = "";
-
     do {
         const itemsURL =
             `https://www.googleapis.com/youtube/v3/playlistItems` +
@@ -612,26 +605,20 @@ async function fetchPlaylist(playlistURL) {
             `&maxResults=50` +
             `&key=${YOUTUBE_API_KEY}` +
             (nextPageToken ? `&pageToken=${nextPageToken}` : "");
-
         const response = await fetch(itemsURL);
         const data = await response.json();
-
         if (!response.ok) {
             alert("動画一覧の取得に失敗しました");
         }
-
         data.items.forEach(item => {
             const videoID = item.snippet.resourceId.videoId;
-
             if (videoID) {
                 videos.push(
                     `https://www.youtube.com/watch?v=${videoID}`
                 );
             }
         });
-
         nextPageToken = data.nextPageToken || "";
-
     } while (nextPageToken);
 
     // ③ 指定された構造体に格納
@@ -639,13 +626,10 @@ async function fetchPlaylist(playlistURL) {
         name: playlistName,
         items: {}
     };
-
     videos.forEach((url, index) => {
         playlist.items[index] = url;
     });
-
   db.ref("playlists").push(playlist);
-
   document.getElementById("playlistName").value="";
 }
 
