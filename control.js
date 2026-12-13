@@ -113,7 +113,7 @@ function updateQueueUI() {
 
   if (i === 0) {
 
-   buttons = `<label><input type=”checkbox”>Loop</label><span style="color:red;font-weight:bold">▶ 再生中</span>`;
+   buttons = `<label><input type="checkbox" name="loopc" value="yes">Loop</label><span style="color:red;font-weight:bold">▶ 再生中</span>`;
 
    li.style.background = "#333";
    li.style.borderLeft = "5px solid red";
@@ -125,7 +125,7 @@ function updateQueueUI() {
   else {
 
    buttons = `
-   <label><input type=”checkbox”>Loop</label>
+   <label><input type="checkbox" name="loopc" value="yes">Loop</label>
    <button onclick="forcePlay(${i})">▶</button>
    <button onclick="moveTop(${i})">↑↑</button>
    <button onclick="moveUp(${i})">↑</button>
