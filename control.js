@@ -18,6 +18,7 @@ let queue = [];
 let queueKeys = [];
 
 const titleCache = {};
+const loopList = {};
 
 let loopMode = "none";
 
@@ -57,8 +58,13 @@ function send() {
 
  let url = input.value.trim();
  if (!url) return;
+ 
+ const qset = {
+  url:url,
+  loop:"off"
+ };
 
- db.ref("queue").push(url);
+ db.ref("queue").push(qset);
 
  /* 履歴追加 */
  db.ref("history").push(url);
@@ -98,14 +104,14 @@ function updateQueueUI() {
 
  list.innerHTML = "";
 
- queue.forEach((url, i) => {
+ queue.forEach((qset, i) => {
 
-  const id = getID(url);
+  const id = getID(qset.url);
   const thumb = `https://img.youtube.com/vi/${id}/mqdefault.jpg`;
 
   const li = document.createElement("li");
 
-  const title = titleCache[url] || "読み込み中...";
+  const title = titleCache[qset.url] || "読み込み中...";
 
   let buttons = "";
 
@@ -113,7 +119,7 @@ function updateQueueUI() {
 
   if (i === 0) {
 
-   buttons = `<label><input type="checkbox" name="loopc" value="yes">Loop</label><span style="color:red;font-weight:bold">▶ 再生中</span>`;
+   buttons = `<span style="color:red;font-weight:bold">▶ 再生中</span>`;
 
    li.style.background = "#333";
    li.style.borderLeft = "5px solid red";
@@ -125,7 +131,6 @@ function updateQueueUI() {
   else {
 
    buttons = `
-   <label><input type="checkbox" name="loopc" value="yes">Loop</label>
    <button onclick="forcePlay(${i})">▶</button>
    <button onclick="moveTop(${i})">↑↑</button>
    <button onclick="moveUp(${i})">↑</button>
@@ -144,9 +149,10 @@ function updateQueueUI() {
     <div style="flex:1">
 
       <div style="font-weight:bold;white-space:nowrap">${title}</div>
-      <div style="font-size:12px;color:#aaa;white-space:nowrap">${url}</div>
+      <div style="font-size:12px;color:#aaa;white-space:nowrap">${qset.url}</div>
 
       <div style="margin-top:5px">
+      <label><input type="checkbox" name="loopc" value="yes">Loop</label>
       ${buttons}
       </div>
 
@@ -157,8 +163,8 @@ function updateQueueUI() {
 
   list.appendChild(li);
 
-  if (!titleCache[url]) {
-   fetchTitle(url);
+  if (!titleCache[qset.url]) {
+   fetchTitle(qset.url);
   }
 
  });
@@ -209,11 +215,11 @@ function forcePlay(index){
  const targetKey = queueKeys[index];
  const currentKey = queueKeys[0];
 
- const targetUrl = queue[index];
- const currentUrl = queue[0];
+ const targetQset = queue[index];
+ const currentQset = queue[0];
   
  /* 押した動画を一番上に */
- updates["queue/" + currentKey] = targetUrl;
+ updates["queue/" + currentKey] = targetQset;
  updates["queue/" + targetKey] = null;
 
  db.ref().update(updates);
@@ -224,7 +230,7 @@ function forcePlay(index){
  });
 
  if(loopMode==="all"){
-  db.ref("queue").push(currentUrl);
+  db.ref("queue").push(currentQset);
  }
    
 }
@@ -425,7 +431,7 @@ function updateLoopUI(){
  if(loopMode==="none") el.textContent="ループなし";
  if(loopMode==="one") el.textContent="一曲ループ";
  if(loopMode==="all") el.textContent="全曲ループ";
- if(loopMode==="custom") el.textContent="カスタムループ";
+ if(loopMode==="select") el.textContent="選択ループ";
 
 }
 function toggleLoop(){
@@ -434,7 +440,7 @@ function toggleLoop(){
 
  if(loopMode==="none") next="one";
  else if(loopMode==="one") next="all";
- else if(loopMode==="all") next="custom";
+ else if(loopMode==="all") next="select";
  else next="none";
 
  db.ref("loop").set({
@@ -530,7 +536,11 @@ function updateHistoryUI(){
 //キュー追加ボタン
 function addToQueue(url){
 
- db.ref("queue").push(url);
+ const qset = {
+  url:url,
+  loop:"off"
+ };
+ db.ref("queue").push(qset);
 
 }
 //履歴削除
@@ -730,7 +740,11 @@ function playlistAdd(key){
  const items = playlists[key].items;
 
  items.forEach(url=>{
-  db.ref("queue").push(url);
+  const qset = {
+   url:url,
+   loop:"off"
+  };
+  db.ref("queue").push(qset);
  });
 
 }
@@ -748,7 +762,11 @@ function playlistOverwrite(key){
   const items = playlists[key].items;
 
   items.forEach(url=>{
-   db.ref("queue").push(url);
+   const qset = {
+    url:url,
+    loop:"off"
+   };
+   db.ref("queue").push(qset);
   });
 
  });
