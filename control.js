@@ -378,6 +378,8 @@ Loop Select
 ---------------- */
 
 function loopSelect(index) {
+
+ alert(index);
  
  const updates = {};
  let loop;
