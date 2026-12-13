@@ -34,6 +34,15 @@ button:hover{
 background:#cc0000;
 }
 
+.off{
+padding:8px 12px;
+border:none;
+border-radius:5px;
+background:#696969;
+color:white;
+cursor:pointer;
+}
+
 .send-container{
 display:flex;
 flex-direction:column;
