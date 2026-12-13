@@ -125,6 +125,7 @@ function updateQueueUI() {
   else {
 
    buttons = `
+   <label><input type=”checkbox”>Loop</label>
    <button onclick="forcePlay(${i})">▶</button>
    <button onclick="moveTop(${i})">↑↑</button>
    <button onclick="moveUp(${i})">↑</button>
