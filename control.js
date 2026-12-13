@@ -149,7 +149,7 @@ function updateQueueUI() {
   if(qset.loop == "on"){
     loops = `<button onclick="loopSelect(${i})">Loop■</button>`;
   }else{
-    loops = `<button onclick="loopSelect(${i})">Loop□</button>`;
+    loops = `<button class="off" onclick="loopSelect(${i})">Loop□</button>`;
   }           
   li.innerHTML = `
   <div style="display:flex;gap:10px;align-items:flex-start">
