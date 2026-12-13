@@ -235,10 +235,8 @@ function forcePlay(index){
 
  if(loopMode==="all"){
   db.ref("queue").push(currentQset);
- }else if(loopMode==="select"){
-  if(queue[0].loop == "on"){
-   db.ref("queue").push(currentQset);    
-  }
+ }else if(loopMode==="select" && currentQset[0].loop === "on"){
+  db.ref("queue").push(currentQset);    
  }
 
 }
