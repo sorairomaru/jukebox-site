@@ -142,8 +142,8 @@ function updateQueueUI() {
 
     <div style="flex:1">
 
-      <div style="font-weight:bold">${title}</div>
-      <div style="font-size:12px;color:#aaa">${url}</div>
+      <div style="font-weight:bold;white-space:nowrap">${title}</div>
+      <div style="font-size:12px;color:#aaa;white-space:nowrap">${url}</div>
 
       <div style="margin-top:5px">
       ${buttons}
@@ -504,8 +504,8 @@ function updateHistoryUI(){
 
    <div style="flex:1">
 
-    <div style="font-weight:bold">${title}</div>
-    <div style="font-size:12px;color:#aaa">${url}</div>
+    <div style="font-weight:bold;white-space:nowrap">${title}</div>
+    <div style="font-size:12px;color:#aaa;white-space:nowrap">${url}</div>
 
     <div style="margin-top:5px">
 
