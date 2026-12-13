@@ -50,11 +50,11 @@ function onStateChange(e){
     if(queue.length>0){
   
      const firstKey = queueKeys[0];
-     const firstUrl = queue[0];
+     const firstQset = queue[0];
   
      db.ref("queue/"+firstKey).remove();
   
-     db.ref("queue").push(firstUrl);
+     db.ref("queue").push(firstQset);
   
     }
   
@@ -66,11 +66,11 @@ function onStateChange(e){
     if(queue.length>0){
   
      const firstKey = queueKeys[0];
-     const firstUrl = queue[0];
+     const firstQset = queue[0];
   
      db.ref("queue/"+firstKey).remove();
   
-     db.ref("queue").push(firstUrl);
+     db.ref("queue").push(firstQset);
   
     }
   
