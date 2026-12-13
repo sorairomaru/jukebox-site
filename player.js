@@ -140,7 +140,7 @@ function playNext(){
 function reload(){
 
  if(queue.length===0) return;
- loadVideo(queue[0]);
+ loadVideo(queue[0].url);
 
 }
 
