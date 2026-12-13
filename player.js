@@ -77,7 +77,7 @@ function watchQueue(){
   queueKeys=Object.keys(data);
 
   if(player && player.getPlayerState()!=1 && queue.length>0){
-   loadVideo(queue[0]);
+   loadVideo(queue[0].url);
   }
 
  });
