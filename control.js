@@ -114,6 +114,7 @@ function updateQueueUI() {
   const title = titleCache[qset.url] || "読み込み中...";
 
   let buttons = "";
+  let loops = "";
 
   /* --- 1番目（再生中） --- */
 
@@ -140,7 +141,11 @@ function updateQueueUI() {
    `;
 
   }
-
+  if(qset.loop == "on"){
+    loops = '<button onclick="loopSelect(${i})">Loop□</button>'
+  }else{
+    loops = '<button onclick="loopSelect(${i})">Loop■</button>'
+  }           
   li.innerHTML = `
   <div style="display:flex;gap:10px;align-items:flex-start">
 
@@ -152,7 +157,7 @@ function updateQueueUI() {
       <div style="font-size:12px;color:#aaa;white-space:nowrap">${qset.url}</div>
 
       <div style="margin-top:5px">
-      <label><input type="checkbox" name="loopc" value="yes">Loop</label>
+      ${loops}
       ${buttons}
       </div>
 
@@ -366,6 +371,24 @@ function moveBot(index) {
  updates["queue/" + queueKeys[queue.length - 1]] = queue[index];
 
  db.ref().update(updates);
+
+}
+
+/* ----------------
+Loop Select
+---------------- */
+
+function loopSelect(index) {
+
+ // if (index >= queue.length - 1) return;
+
+ // const updates = {};
+ // for(i = index; i < queue.length - 1; i++){
+ //   updates["queue/" + queueKeys[i]] = queue[i + 1];
+ // }
+ // updates["queue/" + queueKeys[queue.length - 1]] = queue[index];
+
+ // db.ref().update(updates);
 
 }
 
