@@ -44,8 +44,24 @@ function onStateChange(e){
     reload();
     return;
   }  
-
+   
   if(loopMode==="all"){
+
+    if(queue.length>0){
+  
+     const firstKey = queueKeys[0];
+     const firstUrl = queue[0];
+  
+     db.ref("queue/"+firstKey).remove();
+  
+     db.ref("queue").push(firstUrl);
+  
+    }
+  
+    return;
+  }
+
+  if(loopMode==="select" && queue[0].loop === "on"){
 
     if(queue.length>0){
   
@@ -146,6 +162,13 @@ function reload(){
 
 function skip(){
   if(loopMode==="all"){
+    if(queue.length>0){
+     const firstKey = queueKeys[0];
+     const firstUrl = queue[0];
+     db.ref("queue/"+firstKey).remove();
+     db.ref("queue").push(firstUrl); 
+    }
+  }else if(loopMode==="select" && queue[0].loop === "on"){
     if(queue.length>0){
      const firstKey = queueKeys[0];
      const firstUrl = queue[0];
