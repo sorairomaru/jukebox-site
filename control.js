@@ -64,6 +64,12 @@ function send() {
  };
 
  db.ref("queue").push(qset);
+ 
+ let i = queue.length - 1;
+ while(i > 1 && queue[i-1].loop === "off"){
+  moveUp(i);
+  i = i - 1;
+ }
 
  /* 履歴追加 */
  db.ref("history").push(url);
