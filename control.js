@@ -66,7 +66,7 @@ function send() {
  db.ref("queue").push(qset);
  
  let i = queue.length - 1;
- while(i > 1 && queue[i-1].loop === "off"){
+ while(i > 1 && queue[i-1].loop === "on"){
   moveUp(i);
   i = i - 1;
  }
