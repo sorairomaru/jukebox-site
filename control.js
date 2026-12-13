@@ -113,7 +113,7 @@ function updateQueueUI() {
 
   if (i === 0) {
 
-   buttons = `<span style="color:red;font-weight:bold">▶ 再生中</span>`;
+   buttons = `<label><input type=”checkbox”>Loop</label><span style="color:red;font-weight:bold">▶ 再生中</span>`;
 
    li.style.background = "#333";
    li.style.borderLeft = "5px solid red";
