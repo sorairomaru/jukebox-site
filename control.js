@@ -18,7 +18,6 @@ let queue = [];
 let queueKeys = [];
 
 const titleCache = {};
-const loopList = {};
 
 let loopMode = "none";
 
@@ -142,9 +141,9 @@ function updateQueueUI() {
 
   }
   if(qset.loop == "on"){
-    loops = '<button onclick="loopSelect(${i})">Loop□</button>'
-  }else{
     loops = '<button onclick="loopSelect(${i})">Loop■</button>'
+  }else{
+    loops = '<button onclick="loopSelect(${i})">Loop□</button>'
   }           
   li.innerHTML = `
   <div style="display:flex;gap:10px;align-items:flex-start">
@@ -361,7 +360,7 @@ Move Bot
 ---------------- */
 
 function moveBot(index) {
-
+ 
  if (index >= queue.length - 1) return;
 
  const updates = {};
@@ -379,16 +378,22 @@ Loop Select
 ---------------- */
 
 function loopSelect(index) {
+ 
+ const updates = {};
+ let loop;
 
- // if (index >= queue.length - 1) return;
+ if(queue[index].loop == "on"){
+  loop = "off";
+ }else{
+  loop = "on";
+ }
+ const qset = {
+  url:queue[index].url,
+  loop:loop
+ };
+ updates["queue/" + queueKeys[index]] = qset;
 
- // const updates = {};
- // for(i = index; i < queue.length - 1; i++){
- //   updates["queue/" + queueKeys[i]] = queue[i + 1];
- // }
- // updates["queue/" + queueKeys[queue.length - 1]] = queue[index];
-
- // db.ref().update(updates);
+ db.ref().update(updates);
 
 }
 
