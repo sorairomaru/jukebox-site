@@ -424,6 +424,7 @@ function updateLoopUI(){
  if(loopMode==="none") el.textContent="ループなし";
  if(loopMode==="one") el.textContent="一曲ループ";
  if(loopMode==="all") el.textContent="全曲ループ";
+ if(loopMode==="custom") el.textContent="カスタムループ";
 
 }
 function toggleLoop(){
@@ -432,6 +433,7 @@ function toggleLoop(){
 
  if(loopMode==="none") next="one";
  else if(loopMode==="one") next="all";
+ else if(loopMode==="all") next="custom";
  else next="none";
 
  db.ref("loop").set({
